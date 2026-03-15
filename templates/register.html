@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Register | Event Management</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Orbitron", sans-serif;
+        }
+
+        /* DARK THEME BACKGROUND */
+        body {
+            background: #000;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* GLASSMORPHIC CONTAINER */
+        .container {
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(12px);
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            width: 400px;
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.8);
+            border: 2px solid rgba(0, 255, 255, 0.6);
+            opacity: 0;
+            transform: translateY(-30px);
+        }
+
+        .profile-icon {
+            font-size: 60px;
+            color: #0ff;
+            margin-bottom: 15px;
+            animation: glow 1.5s infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 5px #0ff;
+            }
+            to {
+                text-shadow: 0 0 15px #0ff;
+            }
+        }
+
+        h2 {
+            color: #0ff;
+            font-size: 30px;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+
+        /* INPUT FIELD CONTAINER */
+        .input-container {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        /* INPUT FIELDS */
+        .input-container input {
+            width: 100%;
+            padding: 14px;
+            padding-left: 45px;
+            border: none;
+            border-radius: 25px;
+            font-size: 18px;
+            background: rgba(255, 255, 255, 0.15);
+            color: white; /* TEXT COLOR UPDATED */
+            border: 2px solid rgba(0, 255, 255, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        /* WHITE PLACEHOLDER */
+        .input-container input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* GLOWING INPUT FIELDS */
+        .input-container input:focus {
+            border: 2px solid #0ff;
+            box-shadow: 0 0 10px #0ff;
+            transform: scale(1.05);
+            outline: none;
+        }
+
+        /* ICON INSIDE INPUTS */
+        .input-container i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #0ff;
+            font-size: 18px;
+        }
+
+        /* NEON BUTTON */
+        button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #0ff, #00f2ff);
+            border: none;
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.7);
+        }
+
+        button:hover {
+            background: #00aaff;
+            box-shadow: 0 0 25px #00f2ff;
+            transform: scale(1.05);
+        }
+
+        /* TEXT & LINKS */
+        p {
+            color: white;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        a {
+            color: #0ff;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        a:hover {
+            color: #00aaff;
+            text-shadow: 0 0 10px #00aaff;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <i class="fas fa-user-circle profile-icon"></i>
+        <h2>REGISTER</h2>
+
+        <form method="POST" action="/register">
+            <div class="input-container">
+                <i class="fas fa-user"></i>
+                <input type="text" name="username" placeholder="Username" required>
+            </div>
+            <div class="input-container">
+                <i class="fas fa-envelope"></i>
+                <input type="email" name="email" placeholder="Email" required>
+            </div>
+            <div class="input-container">
+                <i class="fas fa-lock"></i>
+                <input type="password" name="password" placeholder="Password" required>
+            </div>
+            <button type="submit">Register</button>
+        </form>
+
+        <p>Already have an account? <a href="/login">Login</a></p>
+    </div>
+
+    <script>
+        // GSAP Animations
+        gsap.to(".container", {opacity: 1, y: 0, duration: 1, ease: "power2.out"});
+        gsap.from(".profile-icon", {scale: 0, duration: 1, delay: 0.3, ease: "elastic.out(1, 0.5)"});
+        gsap.from("h2", {opacity: 0, y: -20, duration: 1, delay: 0.5});
+        gsap.from(".input-container", {opacity: 0, y: 20, duration: 0.8, delay: 0.6, stagger: 0.2});
+        gsap.from("button", {opacity: 0, scale: 0.5, duration: 0.5, delay: 1});
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,8 @@
+flask
+pymongo
+face-recognition
+numpy
+opencv-python
+deepface
+mtcnn
+werkzeug

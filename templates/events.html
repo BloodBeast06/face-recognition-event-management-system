@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Events | AI Event Management</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a0a0f, #1d1f2e, #2f2f4a);
+            color: #00e6e6;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: radial-gradient(rgba(0, 230, 230, 0.2) 2px, transparent 2px),
+                              linear-gradient(to bottom right, #00e6e6 1px, transparent 1px);
+            background-size: 20px 20px;
+            opacity: 0.2;
+            z-index: -1;
+        }
+
+        .container {
+            width: 75%;
+            height: 85vh;
+            background: rgba(0, 0, 0, 0.85);
+            border: 3px dashed #00e6e6;
+            border-radius: 20px;
+            box-shadow: 0 0 30px rgba(0, 230, 230, 0.6), 0 0 50px rgba(0, 230, 230, 0.4) inset;
+            padding: 30px;
+            text-align: center;
+            overflow: hidden;
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        h1 {
+            font-size: 3.2rem;
+            margin-bottom: 20px;
+            color: #00e6e6;
+            text-shadow: 0 0 10px #00e6e6, 0 0 20px #00ffff;
+            border-bottom: 2px dotted #00e6e6;
+            padding-bottom: 10px;
+        }
+
+        ul {
+            list-style: none;
+            margin-top: 20px;
+            padding: 0;
+            overflow-y: auto;
+            max-height: 60vh;
+            scrollbar-width: thin;
+            scrollbar-color: #00e6e6 rgba(255, 255, 255, 0.1);
+        }
+
+        ul::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ul::-webkit-scrollbar-thumb {
+            background-color: #00e6e6;
+            border-radius: 5px;
+        }
+
+        ul::-webkit-scrollbar-track {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        li {
+            background: rgba(255, 255, 255, 0.1);
+            margin-bottom: 15px;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 0 15px #00ffff, 0 0 30px #004c4c;
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        li::before, li::after {
+            content: "";
+            position: absolute;
+            width: 50%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #00e6e6, transparent);
+            animation: line-glow 2s infinite linear;
+        }
+
+        li::before {
+            top: 0;
+            left: 0;
+        }
+
+        li::after {
+            bottom: 0;
+            left: 0;
+        }
+
+        @keyframes line-glow {
+            0% {
+                transform: translateX(-100%);
+            }
+            100% {
+                transform: translateX(100%);
+            }
+        }
+
+        p {
+            margin: 8px 0;
+            color: #c0ffff;
+        }
+
+        .button-group {
+            margin-top: 10px;
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: nowrap;
+        }
+
+        button {
+            padding: 10px 15px;
+            background: linear-gradient(135deg, #00e6e6, #007777);
+            border: none;
+            border-radius: 25px;
+            color: black;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            box-shadow: 0 0 15px #00e6e6;
+            transition: 0.3s;
+            flex-grow: 1;
+            margin-right: 5px;
+        }
+
+        button:hover {
+            box-shadow: 0 0 30px #00ffff;
+            transform: scale(1.1);
+            background: linear-gradient(135deg, #00ffff, #005555);
+        }
+
+        button:last-child {
+            margin-right: 0;
+        }
+
+        .back-btn {
+            margin-top: 15px;
+            padding: 10px 20px;
+            background: transparent;
+            color: #00e6e6;
+            border: 2px dotted #00e6e6;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            text-transform: uppercase;
+            box-shadow: 0 0 10px #00e6e6;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            background: #00e6e6;
+            color: black;
+            box-shadow: 0 0 20px #00ffff;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>View Events</h1>
+        {% if events %}
+        <ul>
+            {% for event in events %}
+            <li>
+                <strong>{{ event.event_name }}</strong>
+                <p>Date & Time: {{ event.event_time }}</p>
+                <p>Attendees: {{ event.total_people }}</p>
+                <div class="button-group">
+                    <button onclick="location.href='{{ url_for('register_attendee', event=event.event_name) }}'">Register Attendees</button>
+                    <button onclick="location.href='{{ url_for('view_attendees', event=event.event_name) }}'">View Attendees</button>
+                    <button onclick="location.href='{{ url_for('take_attendance', event_name=event.event_name) }}'">Take Attendance</button>
+                    <button onclick="location.href='{{ url_for('view_attendance', event_name=event.event_name) }}'">View Attendance</button>
+                </div>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p>No events have been created yet.</p>
+        {% endif %}
+        <button class="back-btn" onclick="location.href='/'">Back</button>
+    </div>
+
+</body>
+</html>
